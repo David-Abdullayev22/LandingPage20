@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png">
+  <link href="https://fonts.googleapis.com/css2?family=Bellefair&display=swap" rel="stylesheet">
+
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;700&display=swap" rel="stylesheet">
+  <title>Frontend Mentor | Space tourism website</title>
+  <style>
+    * {
+      box-sizing: border-box; 
+    }
+
+    html, body {
+      overflow-x: hidden; 
+    }
+
+    body {
+      background-image: url("./assets/destination/background-destination-mobile.jpg");
+      background-size: cover;  
+      background-position: center;
+      background-repeat: no-repeat;
+      margin: 0;
+      min-height: 100vh; 
+      overflow-x: hidden; 
+    }
+
+    header{
+      padding: 30px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;            
+    }
+
+    .burger-btn{
+      background: none;
+      border: none;
+      padding: 0;          
+      cursor: pointer;   
+    }
+
+    img {
+      max-width: 100%; 
+      height: auto;
+      display: block;   
+    }
+    .logo{
+      width: 40px; 
+      max-height: 100%; 
+      max-width: 100%;  
+    }
+    .title-text{
+      display: flex;
+      text-align: center;
+      flex-direction: column;
+      height: auto;
+    }
+    .caps{
+      text-transform: uppercase;
+      font-family: 'Barlow Condensed', sans-serif;
+      letter-spacing: 2px;
+      font-size: 20px;
+      margin: 0px;
+      padding-left: 4px;
+      padding-right: 4px;
+      padding-bottom: 10px;
+    }
+    .num{
+      color:rgb(103, 103, 103);
+    }
+    h1{
+      color: white;
+      font-size: 80px;
+      text-transform: uppercase;
+      margin: 20px;
+      font-family: 'Bellefair', serif;
+      font-weight: 400;
+    }
+    p{
+      color: hsl(235, 100%, 98%);
+      padding: 0px 20px;
+      font-family: 'Barlow', sans-serif;
+      line-height: 1.6;
+    }
+    .button-div{
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 200px;
+    }
+    .explore-btn{
+      border-radius: 50%;
+      width: 150px;
+      height: 150px;
+      border: none;
+    }
+    .button-div p{
+      color:black;
+      font-size: 20px;
+      text-align: center;
+      font-family: 'Barlow', sans-serif;
+    }
+
+    .menu {
+      position: fixed;
+      inset: 0; 
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .menu.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .menu a {
+      color: white;
+      font-size: 2rem;
+      margin: 20px 0;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .menu a:hover {
+      color: #ffcc00;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      font-size: 2rem;
+      color: white;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .navigator{
+      display: none;
+      width: 400px;
+      height: 100px;
+      background: rgba(79, 95, 150, 0.1);
+      backdrop-filter: blur(15px);
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+    }
+    .navigator a{
+      color: white;
+      text-transform: uppercase;
+      font-family: 'Barlow Condensed', sans-serif;
+      position: relative;
+      padding-bottom: 5px;
+      text-decoration: none;
+    }
+    .navigator a.active::after {
+      content: "";
+      position: absolute;
+      bottom: 0; 
+      left: 50%;
+      transform: translateX(-50%); 
+      width: 50%; 
+      height: 3px; 
+      background: white;
+      border-radius: 2px;
+    }
+    .tablet-a{
+      display: flex;
+    }
+    .tablet-pc{
+      display: none;
+    }
+    .content{
+      display: flex;
+      flex-direction: column;
+    }
+
+
+    .title-div{
+      display: flex;
+      flex-direction: row;
+      width: 100%;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .planet-img {
+      width: 100%;             
+      display: flex;
+      justify-content: center; 
+      align-items: center;     
+    }
+    .planet {
+      max-width: 250px; 
+      height: auto;
+    }
+    .planet-selector{
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 30px;
+      gap: 15px;
+    }
+    .select-pl{
+      display: flex;  
+      color:white;
+      text-transform: uppercase;
+      text-decoration: none;
+      font-family: 'Bellefair', serif;
+      position: relative;
+    }
+    .select-pl.active::after {
+      content: "";
+      position: absolute;
+      bottom: -5px; 
+      left: 50%;
+      transform: translateX(-50%); 
+      width: 50%; 
+      height: 3px; 
+      background: white;
+      border-radius: 2px;
+    }
+    .main-text{
+      display: flex;
+      text-align: center;
+      flex-direction: column;
+    }
+    h2{
+      color:white;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 400;
+    }
+    
+    hr {
+      width: 80%;
+      height: 1px;
+      border: none;
+      background-color: #333;
+      margin: 15px auto; 
+    }
+
+    @media (min-width: 600px) and (max-width: 1024px){
+      body {
+        background-image: url("./assets/destination/background-destination-tablet.jpg");
+        font-size: 18px;
+        padding: 0px;
+      }
+      header {
+        padding: 0px;
+        padding-left: 30px;
+        padding-bottom: 30px;
+      }
+      .burger-btn {
+        display: none;
+      }
+      .navigator {
+        display: flex;
+      }
+      .tablet-a{
+        display: flex;
+      }
+      .tablet-pc{
+        display: none;
+      }
+      .title-div{
+        justify-content: flex-start;
+        padding: 20px;
+      }
+      .planet{
+        max-width: 400px;
+        padding: 30px;
+      }
+      .caps {
+        font-size: 25px;
+      }
+      h1 {
+        font-size: 120px;
+      }
+      p {
+        padding-left: 100px;
+        padding-right: 100px;
+        text-align: center;
+      }
+      .select-pl{
+        font-size: 20px;
+      }
+      .dop-infa{
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+      }
+    }
+
+    @media (min-width: 1025px) {
+      body {
+        background-image: url("./assets/destination/background-destination-desktop.jpg");
+        height: 100%; 
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+      }
+      .burger-btn {
+        display: none;
+      }
+      .navigator {
+        display: flex;
+      }
+      header {
+        padding: 0px;
+        padding-left: 30px;
+        padding-bottom: 30px;
+        padding-top: 30px;
+      }
+      .navigator{
+        width: 800px;
+      }
+      .tablet-a{
+        display: none;
+      }
+      .tablet-pc{
+        display: flex;
+      }
+      p{
+        padding-right: 20%;
+        font-size: 18px;
+        padding-bottom: 0px;
+        padding-left: 0px;
+      }
+      h1 {
+        font-size: 100px;
+        margin-left: 0px;
+      }
+      .caps {
+        font-size: 25px;
+      }
+      .title-div{
+        justify-content: flex-start;
+        padding: 20px;
+      }
+      .main-info{
+        display: flex;
+        flex-direction: row;
+      }
+      .planet{
+        max-width: 400px;
+        padding: 20px;
+      }
+      .planet-img{
+        width: 50%;
+      }
+      .main-text{
+        text-align: left;
+        width: 50%;
+      }
+      .planet-selector{
+        justify-content: flex-start;
+      }
+      .dop-infa{
+        display: flex;
+        flex-direction: row;
+      }
+      .distance{
+        display: flex;
+        flex-direction: column;
+        width: 250px;
+      }
+      h2{
+        font-size: 45px;
+        margin: 0px;
+      }
+      a{
+        font-size: 22px;
+      }
+
+    }
+
+
+  </style>
+</head>
+<body>
+  <header>
+    <img class="logo" src="assets/shared/logo.svg">
+    <button class="burger-btn">
+      <img src="assets/shared/icon-hamburger.svg">
+    </button>
+    <div class="navigator">
+      <a href="index.html" class="tablet-a">Home</a>
+      <a href="destination-moon.html" class="tablet-a active">Destination</a>
+      <a href="crew-commander.html" class="tablet-a">Crew</a>
+      <a href="technology-vehicle.html" class="tablet-a">Technology</a>
+      <a href="index.html" class="tablet-pc">00 Home</a>
+      <a href="destination-moon.html" class="tablet-pc active">01 Destination</a>
+      <a href="crew-commander.html" class="tablet-pc">02 Crew</a>
+      <a href="technology-vehicle.html" class="tablet-pc">03 Technology</a>
+    </div>
+  </header>
+
+  <div class="title-div">
+    <p class="caps num">01</p>
+    <p class="caps">Pick your destination</p>
+  </div>
+  <div class="main-info">
+    <div class="planet-img">
+      <img class="planet" src="assets/destination/image-moon.png">
+    </div>
+    <div class="main-text">
+      <div class="planet-selector">
+        <a href="destination-moon.html" class="select-pl">Moon</a>
+        <a class="select-pl active">Mars</a>
+        <a href="destination-europa.html" class="select-pl">Europa</a>
+        <a href="destination-titan.html" class="select-pl">Titan</a>
+      </div>
+      <h1 class="planet-name">XXX</h1>
+      <p class="planet-description">XXX</p>
+      <hr>
+      <div class="dop-infa">
+        <div class="distance">
+          <p>AVG. DISTANCE</p>
+          <h2 class="planet-distance">XXX</h2>
+        </div>
+        <div class="distance">
+          <p>EST. TRAVEL TIME</p>
+          <h2 class="planet-travel">XXX</h2>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <nav class="menu" id="menu">
+    <button class="close-btn" id="closeBtn">✖</button>
+    <a href="index.html">00 Home</a>
+    <a href="destination-moon.html">01 Destination</a>
+    <a href="crew-commander.html">02 Crew</a>
+    <a href="technology-vehicle.html">03 Technology</a>
+  </nav>
+
+
+  <script>
+    const btn = document.querySelector('.burger-btn');
+    const menu = document.getElementById('menu');
+    const closeBtn = document.getElementById('closeBtn');
+
+    btn.addEventListener('click', () => {
+      menu.classList.add('active');
+    });
+
+    closeBtn.addEventListener('click', () => {
+      menu.classList.remove('active');
+    });
+
+    fetch('data.json')
+    .then(response => response.json())
+    .then(data => {
+      const mars = data.destinations[1];
+
+      document.querySelector('.planet').src = mars.images.png;
+
+      document.querySelector('.planet-name').textContent = mars.name;
+      document.querySelector('.planet-description').textContent = mars.description;
+      document.querySelector('.planet-distance').textContent = mars.distance;
+      document.querySelector('.planet-travel').textContent = mars.travel;
+    });
+
+  </script>
+</body>
+</html>

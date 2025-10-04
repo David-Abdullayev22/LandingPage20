@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png">
+  <link href="https://fonts.googleapis.com/css2?family=Bellefair&display=swap" rel="stylesheet">
+
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;700&display=swap" rel="stylesheet">
+  <title>Frontend Mentor | Space tourism website</title>
+  <style>
+    * {
+      box-sizing: border-box; 
+    }
+
+    html, body {
+      overflow-x: hidden; 
+    }
+
+    body {
+      background-image: url("./assets/technology/background-technology-mobile.jpg");
+      background-size: cover;  
+      background-position: center;
+      background-repeat: no-repeat;
+      margin: 0;
+      min-height: 100vh; 
+      overflow-x: hidden; 
+    }
+
+    header{
+      padding: 30px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;            
+    }
+
+    .burger-btn{
+      background: none;
+      border: none;
+      padding: 0;          
+      cursor: pointer;   
+    }
+
+    img {
+      max-width: 100%; 
+      height: auto;
+      display: block;   
+    }
+    .logo{
+      width: 40px; 
+      max-height: 100%; 
+      max-width: 100%;  
+    }
+    .caps{
+      text-transform: uppercase;
+      font-family: 'Barlow Condensed', sans-serif;
+      letter-spacing: 2px;
+      font-size: 20px;
+      margin: 0px;
+      padding-left: 4px;
+      padding-right: 4px;
+      padding-bottom: 10px;
+    }
+    .num{
+      color:rgb(103, 103, 103);
+    }
+    h1{
+      color: white;
+      font-size: 35px;
+      text-transform: uppercase;
+      font-family: 'Bellefair', serif;
+      font-weight: 400;
+      margin: 0px;
+    }
+    p{
+      color: hsl(235, 100%, 98%);
+      padding: 0px 20px;
+      font-family: 'Barlow', sans-serif;
+      line-height: 1.6;
+    }
+
+    .menu {
+      position: fixed;
+      inset: 0; 
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .menu.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .menu a {
+      color: white;
+      font-size: 2rem;
+      margin: 20px 0;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .menu a:hover {
+      color: #ffcc00;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      font-size: 2rem;
+      color: white;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .navigator{
+      display: none;
+      width: 400px;
+      height: 100px;
+      background: rgba(79, 95, 150, 0.1);
+      backdrop-filter: blur(15px);
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+    }
+    .navigator a{
+      color: white;
+      text-transform: uppercase;
+      font-family: 'Barlow Condensed', sans-serif;
+      position: relative;
+      padding-bottom: 5px;
+      text-decoration: none;
+    }
+    .navigator a.active::after {
+      content: "";
+      position: absolute;
+      bottom: 0; 
+      left: 50%;
+      transform: translateX(-50%); 
+      width: 50%; 
+      height: 3px; 
+      background: white;
+      border-radius: 2px;
+    }
+    .tablet-a{
+      display: flex;
+    }
+    .tablet-pc{
+      display: none;
+    }
+    .content{
+      display: flex;
+      flex-direction: column;
+    }
+    .title-div{
+      display: flex;
+      flex-direction: row;
+      width: 100%;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .planet-img {
+      width: 100%;             
+      display: flex;
+      justify-content: center; 
+      align-items: center;     
+    }
+    .tech-img {
+      max-width: 450px; 
+      height: 100%;
+    }
+    .main-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+    h2{
+      color:gray;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 400;
+      padding: 10px;
+      text-transform: uppercase;
+    }
+    
+    hr {
+      width: 80%;
+      height: 1px;
+      border: none;
+      background-color: #333;
+      margin: 15px auto; 
+    }
+
+    .circle-selector {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      padding: 30px;
+    }
+
+    .circle-btn {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 1px solid white;
+      background: transparent;
+      color: white;
+      font-size: 20px;
+      font-family: 'Bellefair', serif;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .circle-btn:hover {
+      border-color: #aaa;
+    }
+
+    .circle-btn.active {
+      background: white;
+      color: black;
+    }
+
+    .white{
+      background-color: white;
+    }
+    .main-info {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .planet-img { order: 1; }
+    .circle-selector { order: 2; }
+    .main-text { order: 3; text-align: center; }
+
+    .small{
+      font-size: 15px;
+      color:#aaa
+    }
+
+    .white-btn{
+      background-color: white;
+      color: black;
+    }
+
+
+    @media (min-width: 600px) and (max-width: 1024px){
+      body, html{
+        background-image: url("./assets/technology/background-technology-tablet.jpg");
+        font-size: 18px;
+        padding: 0px; 
+        height: 100%;
+      }
+      header {
+        padding: 0px;
+        padding-left: 30px;
+        padding-bottom: 30px;
+      }
+      .burger-btn {
+        display: none;
+      }
+      .navigator {
+        display: flex;
+      }
+      .tablet-a{
+        display: flex;
+      }
+      .tablet-pc{
+        display: none;
+      }
+      .title-div{
+        justify-content: flex-start;
+        padding: 20px;
+      }
+      .tech-img{
+        max-width: 900px;
+        padding: 30px;
+        padding-bottom: 0px;
+      }
+      .caps {
+        font-size: 25px;
+      }
+      h1 {
+        font-size: 80px;
+      }
+      p {
+        padding-left: 130px;
+        padding-right: 130px;
+        text-align: center;
+        font-size: 25px;
+      }
+      .main-info {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .main-text { order: 1; text-align: center; }
+      .circle-selector { order: 2; }
+      .planet-img { order: 3; margin-top: 20px; }
+
+      .planet-img {
+        order: 3; 
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        margin-top: 20px;
+      }
+      h2{
+        font-size: 40px;
+      }
+
+      .small{
+        font-size: 25px;
+      }
+    }
+
+    @media (min-width: 1025px) {
+      body {
+        background-image: url("./assets/technology/background-technology-desktop.jpg");
+        height: 100%; 
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+      }
+      .burger-btn {
+        display: none;
+      }
+      .navigator {
+        display: flex;
+      }
+      header {
+        padding: 0px;
+        padding-left: 30px;
+        padding-bottom: 30px;
+        padding-top: 30px;
+      }
+      .navigator{
+        width: 800px;
+      }
+      .tablet-a{
+        display: none;
+      }
+      .tablet-pc{
+        display: flex;
+      }
+      p{
+        padding-right: 20%;
+        font-size: 18px;
+        padding-bottom: 0px;
+        padding-left: 0px;
+      }
+      h1 {
+        font-size: 70px;
+        margin-left: 0px;
+      }
+      .caps {
+        font-size: 25px;
+      }
+      .title-div{
+        justify-content: flex-start;
+        padding: 20px;
+      }
+      h2{
+        font-size: 45px;
+        margin: 0px;
+      }
+      a{
+        font-size: 22px;
+      }
+
+      .planet-img {
+        order: 2;
+        width: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+      }
+
+      .tech-img {
+        max-width: 400px;
+        height: auto;
+      }
+      .main-info {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 40px;
+      }
+
+      .circle-selector {
+        order: 1;
+        align-items: flex-start;
+        display: flex;
+        flex-direction: column; 
+        gap: 30px;
+        align-items: center;
+      }
+
+      .main-text {
+        order: 2;
+        width: 40%;
+        text-align: left;
+      }
+
+      .planet-img {
+        order: 3;
+        width: 40%;
+        display: flex;
+        justify-content: center;
+      }
+      .small{
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img class="logo" src="assets/shared/logo.svg">
+    <button class="burger-btn">
+      <img src="assets/shared/icon-hamburger.svg">
+    </button>
+    <div class="navigator">
+      <a href="index.html" class="tablet-a">Home</a>
+      <a href="destination-moon.html" class="tablet-a">Destination</a>
+      <a href="crew-commander.html" class="tablet-a">Crew</a>
+      <a href="technology-vehicle.html" class="tablet-a active">Technology</a>
+      <a href="index.html" class="tablet-pc">00 Home</a>
+      <a href="destination-moon.html" class="tablet-pc">01 Destination</a>
+      <a href="crew-commander.html" class="tablet-pc">02 Crew</a>
+      <a href="technology-vehicle.html" class="tablet-pc active">03 Technology</a>
+    </div>
+  </header>
+
+  <div class="title-div">
+    <p class="caps num">03</p>
+    <p class="caps">Space launch 101</p>
+  </div>
+  <div class="main-info">
+    <div class="circle-selector">
+      <button class="circle-btn white-btn">1</button>
+      <button class="circle-btn" data-link="technology-spaceport.html">2</button>
+      <button class="circle-btn" data-link="technology-capsule.html">3</button>
+    </div>
+
+    <div class="main-text">
+      <p class="caps small">THE TERMINOLOGY...</p>
+      <h1 class="tech-name">XXX</h1>
+      <p class="tech-desc">XXX</p>
+    </div>
+
+    <div class="planet-img">
+      <img class="tech-img" src="assets/destination/image-moon.png">
+    </div>
+  </div>
+
+  <nav class="menu" id="menu">
+    <button class="close-btn" id="closeBtn">✖</button>
+    <a href="index.html">00 Home</a>
+    <a href="destination-moon.html">01 Destination</a>
+    <a href="crew-commander.html">02 Crew</a>
+    <a href="technology-vehicle.html">03 Technology</a>
+  </nav>
+
+  <script>
+    const btn = document.querySelector('.burger-btn');
+    const menu = document.getElementById('menu');
+    const closeBtn = document.getElementById('closeBtn');
+
+    const buttons = document.querySelectorAll('.circle-btn');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const link = btn.getAttribute('data-link'); 
+        window.location.href = link; 
+      });
+    });
+
+    btn.addEventListener('click', () => {
+      menu.classList.add('active');
+    });
+
+    closeBtn.addEventListener('click', () => {
+      menu.classList.remove('active');
+    });
+
+    fetch('data.json')
+      .then(response => response.json())
+      .then(data => {
+        const tech = data.technology[0]; 
+        const imgElement = document.querySelector('.tech-img');
+
+        function setImage() {
+          if (window.innerWidth < 600) {
+            imgElement.src = tech.images.landscape; 
+          } else {
+            imgElement.src = tech.images.portrait; 
+          }
+        }
+
+        setImage();
+
+        window.addEventListener('resize', setImage);
+
+        document.querySelector('.tech-name').textContent = tech.name;
+        document.querySelector('.tech-desc').textContent = tech.description;
+      });
+
+
+
+  </script>
+</body>
+</html>
